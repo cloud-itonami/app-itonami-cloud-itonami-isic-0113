@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0113
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.vegetablerootcropoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0113")
+  (:iri-base "https://itonami.cloud/ns/vegetable-root-crop-operations#")
+
+  (class :vegetable-root-crop-operations/FieldPlot
+    (:extends [:kotoba/Resource])
+    (:implements [:vegetable-root-crop-operations/DomainGovernedArtifact])
+    (:primary-key :vegetable-root-crop-operations/entityId)
+    (:required [:vegetable-root-crop-operations/entityId :vegetable-root-crop-operations/plotCode :vegetable-root-crop-operations/areaHectares :vegetable-root-crop-operations/soilType :vegetable-root-crop-operations/irrigationAvailable :vegetable-root-crop-operations/lastSurveyedAt])
+    (:invariant "Every FieldPlot must be registered in the vegops.registry before any CropCycle or FieldOperation can reference it; unregistered plots are re")
+    (:meaning "governor"))
+
+  (class :vegetable-root-crop-operations/CropCycle
+    (:extends [:kotoba/Resource])
+    (:implements [:vegetable-root-crop-operations/DomainGovernedArtifact])
+    (:primary-key :vegetable-root-crop-operations/entityId)
+    (:required [:vegetable-root-crop-operations/entityId :vegetable-root-crop-operations/cycleCode :vegetable-root-crop-operations/cropVariety :vegetable-root-crop-operations/plantingDate :vegetable-root-crop-operations/expectedHarvestDate :vegetable-root-crop-operations/actualHarvestDate :vegetable-root-crop-operations/yieldKilograms])
+    (:invariant "A CropCycle transitions strictly through planned -> active -> harvested | failed; no backward transitions are permitted, and actualHarvestDa")
+    (:meaning "state-machine"))
+
+  (class :vegetable-root-crop-operations/FieldOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:vegetable-root-crop-operations/DomainGovernedArtifact])
+    (:primary-key :vegetable-root-crop-operations/entityId)
+    (:required [:vegetable-root-crop-operations/entityId :vegetable-root-crop-operations/operationCode :vegetable-root-crop-operations/operationType :vegetable-root-crop-operations/scheduledDate :vegetable-root-crop-operations/completedDate :vegetable-root-crop-operations/costEstimateYen :vegetable-root-crop-operations/governorApproved])
+    (:invariant "No FieldOperation may be scheduled with governorApproved=true unless it has passed through the :govern phase of the langgraph StateGraph; ha")
+    (:meaning "governor"))
+
+  (class :vegetable-root-crop-operations/SupplyProcurement
+    (:extends [:kotoba/Resource])
+    (:implements [:vegetable-root-crop-operations/DomainGovernedArtifact])
+    (:primary-key :vegetable-root-crop-operations/entityId)
+    (:required [:vegetable-root-crop-operations/entityId :vegetable-root-crop-operations/procurementCode :vegetable-root-crop-operations/itemDescription :vegetable-root-crop-operations/quantity :vegetable-root-crop-operations/unitCostYen :vegetable-root-crop-operations/supplierName :vegetable-root-crop-operations/orderedAt])
+    (:invariant "AuditLedgerEntry entries are append-only and immutable; entrySequence values are strictly monotonically increasing with no gaps, and no exis")
+    (:meaning "audit"))
+
+  (class :vegetable-root-crop-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:vegetable-root-crop-operations/DomainGovernedArtifact])
+    (:primary-key :vegetable-root-crop-operations/entityId)
+    (:required [:vegetable-root-crop-operations/entityId :vegetable-root-crop-operations/entrySequence :vegetable-root-crop-operations/actionType :vegetable-root-crop-operations/actorIdentity :vegetable-root-crop-operations/decisionRationale :vegetable-root-crop-operations/recordedAt :vegetable-root-crop-operations/immutable])
+    (:invariant "Every PhysaiMeasurement must include a necessityImpactScore computed by the hermes physai_evidence pipeline; measurements without a score ar")
+    (:meaning "measurement"))
+
+  (class :vegetable-root-crop-operations/PhysaiMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:vegetable-root-crop-operations/DomainGovernedArtifact])
+    (:primary-key :vegetable-root-crop-operations/entityId)
+    (:required [:vegetable-root-crop-operations/entityId :vegetable-root-crop-operations/measurementCode :vegetable-root-crop-operations/sensorType :vegetable-root-crop-operations/measuredValue :vegetable-root-crop-operations/unitOfMeasure :vegetable-root-crop-operations/necessityImpactScore :vegetable-root-crop-operations/measuredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical-AI measurement record from the necessity-impact or evidence pipeline for crop health and soil conditions."))
+
+  (relation :vegetable-root-crop-operations/plotHasCropCycles
+    (:from :vegetable-root-crop-operations/FieldPlot)
+    (:to :vegetable-root-crop-operations/CropCycle)
+    (:foreign-key :vegetable-root-crop-operations/entityId))
+
+  (relation :vegetable-root-crop-operations/cropCycleHasOperations
+    (:from :vegetable-root-crop-operations/CropCycle)
+    (:to :vegetable-root-crop-operations/FieldOperation)
+    (:foreign-key :vegetable-root-crop-operations/entityId))
+
+  (relation :vegetable-root-crop-operations/fieldOperationRequiresProcurement
+    (:from :vegetable-root-crop-operations/FieldOperation)
+    (:to :vegetable-root-crop-operations/SupplyProcurement)
+    (:foreign-key :vegetable-root-crop-operations/entityId))
+
+  (relation :vegetable-root-crop-operations/fieldOperationRecordedInLedger
+    (:from :vegetable-root-crop-operations/FieldOperation)
+    (:to :vegetable-root-crop-operations/AuditLedgerEntry)
+    (:foreign-key :vegetable-root-crop-operations/entityId))
+
+  (relation :vegetable-root-crop-operations/fieldPlotMonitoredByPhysai
+    (:from :vegetable-root-crop-operations/FieldPlot)
+    (:to :vegetable-root-crop-operations/PhysaiMeasurement)
+    (:foreign-key :vegetable-root-crop-operations/entityId))
+
+  (action :vegetable-root-crop-operations/register-field-plot
+    (:target :vegetable-root-crop-operations/FieldPlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new field plot with area, soil type, and irrigation status for vegetable/root-crop cultivation."))
+
+  (action :vegetable-root-crop-operations/initiate-crop-cycle
+    (:target :vegetable-root-crop-operations/CropCycle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Start a new crop cycle on a field plot, specifying crop variety and planting date."))
+
+  (action :vegetable-root-crop-operations/schedule-field-operation
+    (:target :vegetable-root-crop-operations/FieldOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule a field operation (tilling, weeding, harvesting) and submit it to the Field Operations Governor for approval."))
+
+  (action :vegetable-root-crop-operations/approve-escalated-operation
+    (:target :vegetable-root-crop-operations/FieldOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human operator approves a field operation that was escalated by the governor during the request-approval phase."))
+
+  (action :vegetable-root-crop-operations/record-supply-procurement
+    (:target :vegetable-root-crop-operations/SupplyProcurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a procurement order for seeds, fertilizer, or tools needed for an upcoming crop cycle."))
+
+  (action :vegetable-root-crop-operations/log-physai-measurement
+    (:target :vegetable-root-crop-operations/PhysaiMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a physical-AI sensor measurement including necessity-impact scoring for a field plot."))
+
+)
