@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/vegetable-root-crop-operations-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/isic-0113-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-011-v1';
 /**
