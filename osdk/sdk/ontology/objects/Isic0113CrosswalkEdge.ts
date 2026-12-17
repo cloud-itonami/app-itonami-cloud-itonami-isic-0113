@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CropCycle } from './CropCycle.js';
-import type { SupplyProcurement } from './SupplyProcurement.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic0113ConceptNode } from './Isic0113ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldOperation {
+export namespace Isic0113CrosswalkEdge {
   export type PropertyKeys =
-    | 'completedDate'
-    | 'costEstimateYen'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'operationCode'
-    | 'operationType'
-    | 'scheduledDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cropCycle: $SingleLinkAccessor<CropCycle>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly requiredProcurements: SupplyProcurement.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0113ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CostEstimateYen'
+     *   display name: 'ConceptNodeId'
      */
-    readonly costEstimateYen: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +58,15 @@ export namespace FieldOperation {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +82,33 @@ export namespace FieldOperation {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'MappingRelation'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace FieldOperation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldOperation, FieldOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0113CrosswalkEdge, Isic0113CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldOperation.Props = keyof FieldOperation.Props,
-  > = $Osdk.Instance<FieldOperation, OPTIONS, K>;
+    K extends keyof Isic0113CrosswalkEdge.Props = keyof Isic0113CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0113CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldOperation.Props = keyof FieldOperation.Props,
+    K extends keyof Isic0113CrosswalkEdge.Props = keyof Isic0113CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldOperation extends $ObjectTypeDefinition {
+export interface Isic0113CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldOperation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0113CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldOperation.ObjectSet;
-    props: FieldOperation.Props;
-    linksType: FieldOperation.Links;
-    strictProps: FieldOperation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FieldOperation';
-    description: 'A scheduled or completed field operation (tilling, weeding, harvesting, etc.) governed by the Field Operations Governor.';
-    displayName: 'Field Operation';
+    objectSet: Isic0113CrosswalkEdge.ObjectSet;
+    props: Isic0113CrosswalkEdge.Props;
+    linksType: Isic0113CrosswalkEdge.Links;
+    strictProps: Isic0113CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0113CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0113 concepts to external registries.';
+    displayName: 'ISIC-0113 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,30 @@ export interface FieldOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cropCycle: $ObjectMetadata.Link<CropCycle, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      requiredProcurements: $ObjectMetadata.Link<SupplyProcurement, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic0113ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedDate'
+       *   display name: 'CanonicalTargetId'
        */
-      completedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CostEstimateYen'
+       *   display name: 'ConceptNodeId'
        */
-      costEstimateYen: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +193,15 @@ export interface FieldOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +217,33 @@ export interface FieldOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'MappingRelation'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationCode'
+       *   display name: 'OntologyVerificationState'
        */
-      operationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationType'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'TargetConceptCode'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface FieldOperation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldOperation';
+    rid: 'ri.Isic0113CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldOperation = {
+export const Isic0113CrosswalkEdge = {
   type: 'object',
-  apiName: 'FieldOperation',
+  apiName: 'Isic0113CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldOperation',
+    rid: 'ri.Isic0113CrosswalkEdge',
   },
-} satisfies FieldOperation & { internalDoNotUseMetadata: { rid: string } } as FieldOperation;
+} satisfies Isic0113CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0113CrosswalkEdge;
